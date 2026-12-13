@@ -14,7 +14,7 @@ class RoleMiddleware
         $user = Auth::user();
 
         if ($user->role !== $role) {
-            return response('Unauthorized.', 403);
+            abort(403, 'Unauthorized.');
         }
 
         return $next($request);
